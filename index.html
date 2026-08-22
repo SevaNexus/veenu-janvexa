@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Veenu Janvexa — Government & Registration Services</title>
+<meta name="description" content="Veenu Janvexa offers GST, ITR, PAN, Food License, Trade License, MSME/Udyam, PF, RTPS, Parivahan and other government online services from Nabinagar, Aurangabad, Bihar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1c86c4;
+    --navy-deep:#0c4d72;
+    --paper:#f6f1e6;
+    --paper-dim:#ece4d2;
+    --ink:#1a1a1a;
+    --gold:#c9982f;
+    --stamp:#a1402b;
+    --line: rgba(28,134,196,0.18);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.55;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    margin:0;
+    color:var(--navy-deep);
+  }
+  a{color:inherit;}
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+  /* subtle paper texture via layered gradient */
+  body{
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(15,42,67,0.05) 1px, transparent 0);
+    background-size: 22px 22px;
+  }
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:var(--paper);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:16px 24px;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .brand-mark{
+    width:38px;height:38px;
+    border-radius:50%;
+    border:2px solid var(--navy-deep);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Fraunces',serif;
+    font-weight:700;
+    font-size:15px;
+    color:var(--navy-deep);
+    flex-shrink:0;
+  }
+  .brand-name{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:19px;
+    letter-spacing:0.2px;
+    color:var(--navy-deep);
+  }
+  .brand-name span{
+    display:block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--stamp);
+    font-weight:500;
+  }
+  nav.links{
+    display:flex;
+    gap:28px;
+    font-size:14.5px;
+    font-weight:500;
+  }
+  nav.links a{
+    text-decoration:none;
+    color:var(--navy);
+    position:relative;
+    padding:4px 0;
+  }
+  nav.links a:hover, nav.links a:focus-visible{
+    color:var(--stamp);
+    outline:none;
+  }
+  .nav-cta{
+    font-size:13.5px;
+    font-weight:600;
+    padding:9px 16px;
+    border:1.5px solid var(--navy-deep);
+    border-radius:2px;
+    text-decoration:none;
+    white-space:nowrap;
+  }
+  .nav-cta:hover{ background:var(--navy-deep); color:var(--paper); }
+  .menu-toggle{
+    display:none;
+    background:none;border:none;
+    font-size:22px;
+    cursor:pointer;
+    color:var(--navy-deep);
+  }
+
+  @media (max-width: 760px){
+    nav.links{
+      position:absolute;
+      top:100%;left:0;right:0;
+      background:var(--paper);
+      flex-direction:column;
+      gap:0;
+      border-bottom:1px solid var(--line);
+      max-height:0;
+      overflow:hidden;
+      transition:max-height 0.25s ease;
+    }
+    nav.links.open{ max-height:320px; }
+    nav.links a{ padding:14px 24px; border-top:1px solid var(--line); }
+    .nav-cta{ display:none; }
+    .menu-toggle{ display:block; }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding:76px 0 88px;
+    border-bottom:1px solid var(--line);
+    position:relative;
+    overflow:hidden;
+  }
+  .hero .wrap{
+    display:grid;
+    grid-template-columns: 1.3fr 0.9fr;
+    gap:56px;
+    align-items:center;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:var(--stamp);
+    font-weight:500;
+    margin-bottom:18px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:26px;height:1px;
+    background:var(--stamp);
+    display:inline-block;
+  }
+  .hero h1{
+    font-size:clamp(34px, 5vw, 54px);
+    line-height:1.08;
+    font-weight:600;
+    letter-spacing:-0.5px;
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--stamp);
+  }
+  .hero p.lead{
+    margin-top:22px;
+    font-size:17px;
+    max-width:46ch;
+    color:#33404c;
+  }
+  .hero-actions{
+    margin-top:34px;
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:13px 22px;
+    font-size:14.5px;
+    font-weight:600;
+    text-decoration:none;
+    border-radius:2px;
+    border:1.5px solid var(--navy-deep);
+    transition:all .15s ease;
+  }
+  .btn-primary{ background:var(--navy-deep); color:var(--paper); }
+  .btn-primary:hover{ background:var(--stamp); border-color:var(--stamp); }
+  .btn-ghost{ color:var(--navy-deep); }
+  .btn-ghost:hover{ background:var(--navy-deep); color:var(--paper); }
+
+  /* seal / stamp signature graphic */
+  .seal-wrap{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+  }
+  .seal{
+    width:260px;height:260px;
+    border-radius:50%;
+    border:2px solid var(--navy-deep);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    animation: spin-slow 38s linear infinite;
+    flex-shrink:0;
+  }
+  @media (prefers-reduced-motion: reduce){ .seal{ animation:none; } }
+  .seal::before{
+    content:"";
+    position:absolute;
+    inset:14px;
+    border:1px dashed var(--navy);
+    border-radius:50%;
+  }
+  .seal-inner{
+    width:150px;height:150px;
+    border-radius:50%;
+    background:var(--navy-deep);
+    color:var(--paper);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    animation: counter-spin 38s linear infinite;
+    font-family:'Fraunces', serif;
+  }
+  @media (prefers-reduced-motion: reduce){ .seal-inner{ animation:none; } }
+  .seal-inner .digital-icon{ margin-bottom:8px; }
+  .seal-inner strong{ font-size:15px; font-weight:700; letter-spacing:0.5px; }
+  .seal-inner span{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:9.5px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-top:6px;
+  }
+  @keyframes spin-slow{ to{ transform:rotate(360deg); } }
+  @keyframes counter-spin{ to{ transform:rotate(-360deg); } }
+
+  @media (max-width: 860px){
+    .hero .wrap{ grid-template-columns:1fr; }
+    .seal-wrap{ order:-1; }
+    .seal{ width:190px;height:190px; }
+    .seal-inner{ width:108px;height:108px; }
+  }
+
+  /* ---------- Section shared ---------- */
+  section{ padding:84px 0; }
+  .section-head{
+    max-width:56ch;
+    margin-bottom:48px;
+  }
+  .section-head .eyebrow{ margin-bottom:14px; }
+  .section-head h2{
+    font-size:clamp(26px, 3.4vw, 36px);
+    font-weight:600;
+    letter-spacing:-0.3px;
+  }
+  .section-head p{
+    margin-top:14px;
+    color:#33404c;
+    font-size:15.5px;
+  }
+
+  /* ---------- Services ---------- */
+  .services{ background:var(--paper-dim); border-bottom:1px solid var(--line); }
+  .service-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  @media (max-width:860px){ .service-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:560px){ .service-grid{ grid-template-columns:1fr; } }
+  .service-card{
+    background:var(--paper);
+    padding:30px 26px;
+    position:relative;
+    transition:background .15s ease;
+  }
+  .service-card:hover{ background:#fffdf7; }
+  .service-card .code{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--stamp);
+    letter-spacing:1.5px;
+    margin-bottom:14px;
+    display:block;
+  }
+  .service-card h3{
+    font-size:19px;
+    font-weight:600;
+    margin-bottom:10px;
+  }
+  .service-card p{
+    font-size:14px;
+    color:#4a5560;
+    margin:0;
+  }
+  .service-card .stamp-mini{
+    position:absolute;
+    top:24px; right:24px;
+    width:34px;height:34px;
+    border:1.5px solid var(--gold);
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:9px;
+    color:var(--gold);
+    transform:rotate(-12deg);
+    opacity:0;
+    transition:opacity .2s ease, transform .2s ease;
+  }
+  .service-card:hover .stamp-mini{ opacity:1; transform:rotate(0deg); }
+
+  /* ---------- About ---------- */
+  .about .wrap{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:56px;
+    align-items:start;
+  }
+  @media (max-width:800px){ .about .wrap{ grid-template-columns:1fr; } }
+  .about-copy p{ color:#33404c; font-size:15.5px; margin:0 0 16px; }
+  .ledger{
+    border:1px solid var(--line);
+    background:var(--paper-dim);
+  }
+  .ledger-row{
+    display:flex;
+    justify-content:space-between;
+    gap:16px;
+    padding:16px 22px;
+    border-bottom:1px solid var(--line);
+    font-size:14px;
+  }
+  .ledger-row:last-child{ border-bottom:none; }
+  .ledger-row .k{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    color:var(--stamp);
+    flex-shrink:0;
+    padding-top:2px;
+  }
+  .ledger-row .v{ text-align:right; font-weight:500; color:var(--navy-deep); }
+
+  /* ---------- Contact ---------- */
+  .contact{ background:var(--navy-deep); color:var(--paper); border-bottom:none; }
+  .contact .eyebrow{ color:var(--gold); }
+  .contact .eyebrow::before{ background:var(--gold); }
+  .contact h2{ color:var(--paper); }
+  .contact .section-head p{ color:#c9d3dc; }
+  .contact-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:1px;
+    background:rgba(246,241,230,0.16);
+    border:1px solid rgba(246,241,230,0.16);
+  }
+  @media (max-width:760px){ .contact-grid{ grid-template-columns:1fr; } }
+  .contact-card{
+    background:var(--navy);
+    padding:30px 26px;
+  }
+  .contact-card .label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:12px;
+    display:block;
+  }
+  .contact-card a{
+    text-decoration:none;
+    font-size:17px;
+    font-weight:500;
+    color:var(--paper);
+  }
+  .contact-card a:hover{ color:var(--gold); }
+  .contact-card p{ margin:0; font-size:15px; color:#dfe6ec; }
+  .contact-note{
+    margin-top:40px;
+    font-size:13.5px;
+    color:#9fb0bf;
+    max-width:60ch;
+  }
+
+  footer{
+    background:var(--navy-deep);
+    color:#9fb0bf;
+    text-align:center;
+    padding:24px;
+    font-size:13px;
+    border-top:1px solid rgba(246,241,230,0.14);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav wrap">
+    <div class="brand">
+      <div class="brand-mark">VJ</div>
+      <div class="brand-name">Veenu Janvexa<span>Registrations &amp; Filings</span></div>
+    </div>
+    <nav class="links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="tel:9006943608">Call Now</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Nabinagar · Aurangabad · Bihar</div>
+      <h1>Your paperwork,<br><em>filed and approved</em> — without the office queue.</h1>
+      <p class="lead">Veenu Janvexa handles GST, ITR, PAN, licenses and registrations for individuals and businesses, so you get the right document without chasing the right window.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="tel:9006943608">📞 9006943608</a>
+        <a class="btn btn-ghost" href="#services">View Services</a>
+      </div>
+    </div>
+    <div class="seal-wrap">
+      <div class="seal">
+        <div class="seal-inner">
+          <svg class="digital-icon" width="40" height="40" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="6" y="10" width="36" height="22" rx="2" stroke="#f6f1e6" stroke-width="2"/>
+            <path d="M2 36h44l-3 4H5l-3-4z" stroke="#f6f1e6" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M14 21l4 4 8-9" stroke="#c9982f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <strong>VEENU<br>JANVEXA</strong>
+          <span>Est. Trust</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">What we file</div>
+      <h2>Government &amp; registration services</h2>
+      <p>Every form below is one we complete regularly — bring your documents, and we'll tell you exactly what's still needed.</p>
+    </div>
+    <div class="service-grid">
+
+      <div class="service-card">
+        <span class="code">TAX / 01</span>
+        <div class="stamp-mini">FILED</div>
+        <h3>GST</h3>
+        <p>New registration, returns, and amendments for traders and service providers.</p>
+      </div>
+
+      <div class="service-card">
+        <span class="code">TAX / 02</span>
+        <div class="stamp-mini">FILED</div>
+        <h3>ITR</h3>
+        <p>Income tax return filing for salaried, self-employed and business income.</p>
+      </div>
+
+      <div class="service-card">
+        <span class="code">ID / 03</span>
+        <div class="stamp-mini">FILED</div>
+        <h3>PAN Card</h3>
+        <p>New PAN applications, corrections, and reprints handled end to end.</p>
+      </div>
+
+      <div class="service-card">
+        <span class="code">LIC / 04</span>
+        <div class="stamp-mini">FILED</div>
+        <h3>FSSAI / Food License</h3>
+        <p>Food business registration and license renewal for eateries and vendors.</p>
+      </div>
+
+      <div class="service-card">
+        <span class="code">LIC / 05</span>
+        <div class="stamp-mini">FILED</div>
+        <h3>Trade License</h3>
+        <p>Municipal trade license applications and renewals for local businesses.</p>
+      </div>
+
+      <div class="service-card">
+        <span class="code">REG / 06</span>
+        <div class="stamp-mini">FILED</div>
+        <h3>MSME / Udyam</h3>
+        <p>Udyam registration for small and medium enterprises, plus certificate updates.</p>
+      </div>
+
+      <div class="service-card">
+        <span class="code">EMP / 07</span>
+        <div class="stamp-mini">FILED</div>
+        <h3>PF Services</h3>
+        <p>Provident fund claims, transfers, and account-related assistance.</p>
+      </div>
+
+      <div class="service-card">
+        <span class="code">GOV / 08</span>
+        <div class="stamp-mini">FILED</div>
+        <h3>RTPS</h3>
+        <p>Caste, income, and residence certificates through Bihar's RTPS portal.</p>
+      </div>
+
+      <div class="service-card">
+        <span class="code">GOV / 09</span>
+        <div class="stamp-mini">FILED</div>
+        <h3>Parivahan</h3>
+        <p>Driving licence and vehicle-related services via the Parivahan portal.</p>
+      </div>
+
+      <div class="service-card">
+        <span class="code">GOV / 10</span>
+        <div class="stamp-mini">FILED</div>
+        <h3>Government Online Services</h3>
+        <p>Other central and state scheme applications submitted on your behalf.</p>
+      </div>
+
+      <div class="service-card">
+        <span class="code">DOC / 11</span>
+        <div class="stamp-mini">FILED</div>
+        <h3>Forms &amp; Documentation</h3>
+        <p>Drafting, formatting, and digitising documents required for any application.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="about-copy">
+      <div class="eyebrow">About us</div>
+      <h2>One counter for every form you don't want to figure out alone.</h2>
+      <p>Veenu Janvexa is an online service point for individuals, businesses, and applicants across Nabinagar and the wider Aurangabad district who need government paperwork done correctly the first time.</p>
+      <p>Instead of visiting several offices or navigating unfamiliar portals, you bring your documents to us once. We handle the online application, the follow-up, and the collection of your certificate or registration — and we tell you plainly what's pending and what's done.</p>
+    </div>
+    <div class="ledger">
+      <div class="ledger-row"><span class="k">Serves</span><span class="v">Individuals &amp; businesses</span></div>
+      <div class="ledger-row"><span class="k">Coverage</span><span class="v">Nabinagar &amp; Aurangabad district</span></div>
+      <div class="ledger-row"><span class="k">Handles</span><span class="v">Applications, filings, documentation</span></div>
+      <div class="ledger-row"><span class="k">Mode</span><span class="v">In-person or WhatsApp</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Get in touch</div>
+      <h2>Reach us directly</h2>
+      <p>Call, WhatsApp, or visit — whichever is easiest for you.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <span class="label">Phone / WhatsApp</span>
+        <a href="tel:9006943608">9006943608</a>
+      </div>
+      <div class="contact-card">
+        <span class="label">Email</span>
+        <a href="mailto:mmjaypriya1@gmail.com">mmjaypriya1@gmail.com</a>
+      </div>
+      <div class="contact-card">
+        <span class="label">Address</span>
+        <p>Nabinagar, Aurangabad,<br>Bihar 824301</p>
+      </div>
+    </div>
+    <p class="contact-note">Bring any existing documents (ID proof, business proof, prior certificates) related to your application — it helps us tell you exactly what's needed and speeds up filing.</p>
+  </div>
+</section>
+
+<footer>
+  © <span id="year"></span> Veenu Janvexa. All rights reserved.
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const toggle = document.getElementById('menuToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+</script>
+
+</body>
+</html>
